@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>propil</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+  }
+  .container {
+    max-width: 900px;
+    background: #1a1a2e;
+    margin: 50px auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+  header {
+    text-align: center;
+    padding: 40px 20px;
+    background: #16213e;
+    border-bottom: 2px solid #764ba2;
+  }
+  header h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 2.8em;
+    letter-spacing: 2px;
+  }
+  .profile-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 5px solid #764ba2;
+    object-fit: cover;
+    margin: 20px auto;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .profile-img:hover {
+    transform: scale(1.1);
+  }
+  main {
+    padding: 30px 40px;
+  }
+  h2 {
+    font-weight: 600;
+    border-bottom: 2px solid #764ba2;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    font-size: 1.8em;
+  }
+  p {
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 40px;
+  }
+  ul li {
+    background: #33355a;
+    margin-bottom: 12px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    transition: background 0.3s ease;
+  }
+  ul li:hover {
+    background: #764ba2;
+  }
+  .portfolio-item {
+    background: #292b5c;
+    margin-bottom: 20px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    transition: background 0.3s ease;
+  }
+  .portfolio-item:hover {
+    background: #764ba2;
+  }
+  .portfolio-item a {
+    color: #ffe45e;
+    font-weight: 600;
+    font-size: 1.1em;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .portfolio-item a:hover {
+    text-decoration: underline;
+  }
+  footer {
+    background: #16213e;
+    color: #aaa;
+    font-weight: 300;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+  }
+  a {
+    color: #ffe45e;
+  }
+  a:hover {
+    color: #fff;
+  }
+  @media (max-width: 650px) {
+    main {
+      padding: 20px;
+    }
+    header h1 {
+      font-size: 2em;
+    }
+    .profile-img {
+      width: 120px;
+      height: 120px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Taqin</h1>
+    <img src="abdul.jpg" alt="Foto Profil" class="profile-img" />
+  </header>
+  <main>
+    <section>
+      <h2>Tentang Saya</h2>
+      <p>Saya adalah pengembang web kreatif dengan passion dalam menciptakan pengalaman digital yang menarik dan fungsional menggunakan teknologi modern.</p>
+    </section>
+    <section>
+      
+      <section>
+  <h2>Keahlian</h2>
+  <ul>
+    <li><button onclick="showDetail('html')">HTML5, CSS3, dan JavaScript ES6+</button></li>
+    <li><button onclick="showDetail('frameworks')">React, Vue, dan Angular</button></li>
+    <li><button onclick="showDetail('design')">Desain UI/UX & Grafik</button></li>
+    <li><button onclick="showDetail('backend')">Backend API dengan Node.js dan Express</button></li>
+    <li><button onclick="showDetail('mobile')">Pengembangan Aplikasi Mobile dengan React Native</button></li>
+  </ul>
+  <div id="skillDetail" style="margin-top:20px; padding:10px; background:#33355a; border-radius:8px; display:none; color:#ffe45e;"></div>
+</section>
+
+
+<div id="detailSkill" style="margin-top:10px; color:#004a99;"></div>
+
+<script>
+  function showDetail(key) {
+    const details = {
+      html: "Dasar web development dengan HTML5, CSS3, dan JavaScript modern.",
+      react: "Framework JavaScript populer untuk membangun UI interaktif.",
+      design: "Keahlian dalam membuat desain antarmuka yang user-friendly."
+    };
+    document.getElementById('detailSkill').textContent = details[key] || 'Detail tidak ditemukan.';
+  }
+</script>
+
+
+<script>
+  function showDetail(skillKey) {
+    const details = {
+      html: "HTML5, CSS3, dan JavaScript ES6+ adalah dasar pembuatan website modern, dengan kemampuan untuk membuat struktur, gaya, dan fungsi interaktif.",
+      frameworks: "React, Vue, dan Angular adalah framework JavaScript populer untuk membangun user interface yang dinamis dan kompleks.",
+      design: "Desain UI/UX & Grafik melibatkan pembuatan tampilan visual dan pengalaman pengguna yang menarik dan intuitif.",
+      backend: "Backend API dengan Node.js dan Express memungkinkan pembuatan layanan server yang cepat dan efisien.",
+      mobile: "Pengembangan Aplikasi Mobile dengan React Native memungkinkan membuat aplikasi native multiplatform dengan JavaScript."
+    };
+    const detailDiv = document.getElementById('skillDetail');
+    detailDiv.style.display = "block";
+    detailDiv.textContent = details[skillKey] || "Detail tidak tersedia.";
+  }
+</script>
+
+
+    
+    <section>
+      <h2>Portofolio</h2>
+      <div class="portfolio-item">
+
+
+
+
+
+        <a href="https://project1.example.com" target="_blank" rel="noopener">Situs Web Perusahaan Modern</a>
+        <p>Website interaktif dengan fitur e-commerce dan dashboard admin.</p>
+      </div>
+      <div class="portfolio-item">
+        <a href="https://project2.example.com" target="_blank" rel="noopener">Aplikasi Manajemen Proyek</a>
+        <p>Aplikasi skalabel untuk membantu tim mengelola proyek secara efisien.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Kontak</h2>
+      <p>Email: <a href="anjayw177@gmail.com">emailanda@example.com</a></p>
+      <p>LinkedIn: <a href="https://linkedin.com/in/username" target="_blank" rel="noopener">linkedin.com/in/username</a></p>
+      <p>GitHub: <a href="https://github.com/username" target="_blank" rel="noopener">github.com/username</a></p>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 Taqin | Semua hak cipta dilindungi
+  </footer>
+</div>
+</body>
+</html>
